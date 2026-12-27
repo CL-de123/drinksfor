@@ -185,6 +185,9 @@ footer { max-width: 1280px; margin: 34px auto 0; padding: 18px 28px 30px; displa
   .topbar { height: 66px; padding: 0 18px; }
   .hero { padding: 48px 0 30px; }
   .workspace, .lower-grid { grid-template-columns: 1fr; }
+  .lower-grid { grid-template-areas: "activity" "stores"; }
+  .store-panel { grid-area: stores; }
+  .activity-panel { grid-area: activity; }
   .wheel-panel { min-height: auto; }
   #map { height: 340px; }
   .activity-panel { min-height: 250px; }
