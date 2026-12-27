@@ -66,7 +66,7 @@
     history: "fengyuan-tea-spin-history-v1",
     center: "fengyuan-tea-map-center-v1"
   };
-  const COLORS = ["#2f704b", "#e8ab70", "#dce8d9", "#b8cfbd", "#f1d6b7", "#72957a"];
+  const COLORS = ["#79583f", "#bf8350", "#e7d5bd", "#9b7655", "#d8b98f", "#684b38"];
   const $ = (id) => document.getElementById(id);
 
   let map;
@@ -133,9 +133,9 @@
     centerMarker.bindPopup("搜尋中心<br>拖曳標記可微調位置");
     radiusCircle = L.circle([center.lat, center.lng], {
       radius: SEARCH_RADIUS_METERS,
-      color: "#e49a5e",
+      color: "#bf8350",
       weight: 1,
-      fillColor: "#e49a5e",
+      fillColor: "#bf8350",
       fillOpacity: 0.045,
       dashArray: "5 7"
     }).addTo(map);
@@ -214,11 +214,10 @@
     const centerNote = center.exact
       ? `中心：${CENTER_ADDRESS}`
       : "未取得精確門牌座標，使用北陽路 367 號附近位置（可拖曳橘色標記微調）";
-    showLocation(`${centerNote} · 店家資料更新至2026/12/18`);
+    showLocation(`${centerNote} · 店家資料更新至2027/01/01`);
   }
 
   function renderStores() {
-    $("store-count").textContent = `${stores.length} 家`;
     $("list-count").textContent = `${stores.length} 家`;
     if (!stores.length) {
       $("store-list").innerHTML = '<div class="empty-state">這個範圍目前沒有找到飲料店資料。<br>可重新搜尋，或由管理者手動新增。</div>';
@@ -990,6 +989,7 @@
   async function initialize() {
     renderHistory();
     $("spin-button").addEventListener("click", spinWheel);
+    $("back-to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     $("store-sort").addEventListener("change", renderStores);
     $("admin-toggle").addEventListener("click", () => {
       $("admin-panel").hidden = !$("admin-panel").hidden;
