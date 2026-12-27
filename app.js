@@ -5,25 +5,60 @@
   const PHOTON_API = "https://photon.komoot.io/api/";
   const FALLBACK_CENTER = { lat: 24.2520428, lng: 120.738943 };
   const SEARCH_RADIUS_METERS = 5000;
-  const NIDIN_STORES = [
-    { id: "nidin-22065", name: "TEATOP第一味 豐原水源店", url: "https://order.nidin.shop/menu/22065", lat: 24.2555509, lng: 120.7413865, nidinDistance: 0.6 },
-    { id: "nidin-1449", name: "TEATOP第一味 豐原豐東店", url: "https://order.nidin.shop/menu/1449", lat: 24.248463, lng: 120.7301249, nidinDistance: 1.3 },
-    { id: "nidin-23698", name: "台茶1号 豐原豐東店", url: "https://order.nidin.shop/menu/23698", lat: 24.2461348, lng: 120.7287516, nidinDistance: 1.6 },
-    { id: "nidin-27409", name: "CoCo都可 豐原南陽店", url: "https://order.nidin.shop/menu/27409", lat: 24.2454063, lng: 120.7273467, nidinDistance: 1.9 },
-    { id: "nidin-29575", name: "十二韻 豐原南陽店", url: "https://order.nidin.shop/menu/29575", lat: 24.2449871, lng: 120.7271576, nidinDistance: 1.9 },
-    { id: "nidin-23764", name: "得正 豐原南陽計劃", url: "https://order.nidin.shop/menu/23764", lat: 24.245431, lng: 120.726656, nidinDistance: 1.9 },
-    { id: "nidin-28387", name: "迷客夏 臺中豐原南陽店", url: "https://order.nidin.shop/menu/28387", lat: 24.2459755, lng: 120.7262232, nidinDistance: 1.9 },
-    { id: "nidin-23680", name: "大苑子 豐原南陽店", url: "https://order.nidin.shop/menu/23680", lat: 24.2459179, lng: 120.7261688, nidinDistance: 1.9 },
-    { id: "nidin-15319", name: "一手私藏世界紅茶 豐原南陽店", url: "https://order.nidin.shop/menu/15319", lat: 24.2456811, lng: 120.7260049, nidinDistance: 2, delivery: "" },
-    { id: "nidin-29065", name: "TEATOP第一味 豐原豐勢店", url: "https://order.nidin.shop/menu/29065", lat: 24.2648783, lng: 120.7451672, nidinDistance: 2 },
-    { id: "nidin-30344", name: "序呈 豐原店", url: "https://order.nidin.shop/menu/30344", lat: 24.2468648, lng: 120.7247649, nidinDistance: 2.1 },
-    { id: "nidin-31289", name: "古早亭仙草甘茶專賣店 豐原南陽店", url: "https://order.nidin.shop/menu/31289", lat: 24.247276, lng: 120.724294, nidinDistance: 2.1 },
-    { id: "nidin-20301", name: "Mr.WISH 希望好茶 豐原中正店", url: "https://order.nidin.shop/menu/20301", lat: 24.2533692, lng: 120.7222656, nidinDistance: 2.3 },
-    { id: "nidin-27037", name: "CoCo都可 豐原太平洋店", url: "https://order.nidin.shop/menu/27037", lat: 24.2510143, lng: 120.7205353, nidinDistance: 2.5, delivery: "" },
-    { id: "nidin-21540", name: "天仁釀茶所 豐原店", url: "https://order.nidin.shop/menu/21540", lat: 24.2518268, lng: 120.7204509, nidinDistance: 2.5 },
-    { id: "nidin-27640", name: "T4 清茶達人 豐原廟東店", url: "https://order.nidin.shop/menu/27640", lat: 24.250697, lng: 120.7194689, nidinDistance: 2.6 },
-    { id: "nidin-23575", name: "得正 豐原廟東計劃", url: "https://order.nidin.shop/menu/23575", lat: 24.251771, lng: 120.719414, nidinDistance: 2.6 }
+  const STORE_DATA = [
+    { id: "nidin-1449", name: "TEA TOP第一味 豐原豐東店", address: "台中市豐原區豐東路75之8號", url: "https://order.nidin.shop/menu/1449", lat: 24.248463, lng: 120.7301249, nidinDistance: 1.3, minimum: 150, delivery: "你訂", source: "nidin" },
+    { id: "nidin-14653", name: "先喝道 豐原府前店", address: "台中市豐原區府前街35號", url: "https://order.nidin.shop/menu/14653", lat: 24.2494976, lng: 120.7195402, nidinDistance: null, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-15319", name: "一手私藏世界紅茶 豐原南陽店", address: "台中市豐原區南陽路317號", url: "https://order.nidin.shop/menu/15319", lat: 24.2456811, lng: 120.7260049, nidinDistance: 2, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-19188", name: "大茗本位製茶堂 豐原中正店", address: "台中市豐原區中正路254號", url: "https://order.nidin.shop/menu/19188", lat: 24.2518695, lng: 120.716489, nidinDistance: null, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-20301", name: "Mr.WISH 希望好茶 豐原中正店", address: "台中市豐原區中正路23號", url: "https://order.nidin.shop/menu/20301", lat: 24.2533692, lng: 120.7222656, nidinDistance: 2.3, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-21186", name: "小佐お茶作 豐原三民店", address: "台中市豐原區三民路169號", url: "https://order.nidin.shop/menu/21186", lat: 24.2532353, lng: 120.7179558, nidinDistance: null, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-21540", name: "天仁釀茶所 豐原店", address: "台中市豐原區中正路122號", url: "https://order.nidin.shop/menu/21540", lat: 24.2518268, lng: 120.7204509, nidinDistance: 2.5, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-23575", name: "得正 豐原廟東計劃", address: "台中市豐原區中正路158號", url: "https://order.nidin.shop/menu/23575", lat: 24.251771, lng: 120.719414, nidinDistance: 2.6, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-23680", name: "大苑子 豐原南陽店", address: "台中市豐原區南陽路320號", url: "https://order.nidin.shop/menu/23680", lat: 24.2459179, lng: 120.7261688, nidinDistance: 1.9, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-23698", name: "台茶1号 豐原豐東店", address: "台中市豐原區豐東路51-1號", url: "https://order.nidin.shop/menu/23698", lat: 24.2461348, lng: 120.7287516, nidinDistance: 1.6, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-23764", name: "得正 豐原南陽計劃", address: "台中市豐原區南陽路299-4號", url: "https://order.nidin.shop/menu/23764", lat: 24.245431, lng: 120.726656, nidinDistance: 1.9, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-27409", name: "CoCo都可 豐原南陽店", address: "台中市豐原區南陽路226號", url: "https://order.nidin.shop/menu/27409", lat: 24.2454063, lng: 120.7273467, nidinDistance: 1.9, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-27640", name: "T4 清茶達人 豐原廟東店", address: "台中市豐原區復興路50號", url: "https://order.nidin.shop/menu/27640", lat: 24.250697, lng: 120.7194689, nidinDistance: 2.6, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-28387", name: "迷客夏 豐原南陽店", address: "台中市豐原區南陽路322號", url: "https://order.nidin.shop/menu/28387", lat: 24.2459755, lng: 120.7262232, nidinDistance: 1.9, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-28771", name: "青山 台中豐原店", address: "台中市豐原區中正路236號", url: "https://order.nidin.shop/menu/28771", lat: 24.2519505, lng: 120.7170787, nidinDistance: null, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-29575", name: "十二韻 豐原南陽店", address: "台中市豐原區南陽路285號", url: "https://order.nidin.shop/menu/29575", lat: 24.2449871, lng: 120.7271576, nidinDistance: 1.9, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-30344", name: "序呈 豐原店", address: "台中市豐原區南陽路396號", url: "https://order.nidin.shop/menu/30344", lat: 24.2468648, lng: 120.7247649, nidinDistance: 2.1, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "nidin-31289", name: "古早亭仙草甘茶專賣店 豐原南陽店", address: "台中市豐原區南陽路424號", url: "https://order.nidin.shop/menu/31289", lat: 24.247276, lng: 120.724294, nidinDistance: 2.1, minimum: "", delivery: "你訂、LINE", source: "nidin" },
+    { id: "nidin-7591", name: "萬波島嶼紅茶 豐原店", address: "台中市豐原區西安街16號1樓", url: "https://order.nidin.shop/menu/7591", lat: 24.2495287, lng: 120.714474, nidinDistance: null, minimum: "", delivery: "你訂", source: "nidin" },
+    { id: "T01", name: "茶湯會 豐原三民店", address: "台中市豐原區三民路181號", url: "https://tw.tp-tea.com/menu/index.php?index_m1_id=17&index_m2_id=295", lat: 24.2531488, lng: 120.7177448, nidinDistance: null, minimum: "", delivery: "電話", source: "seed" },
+    { id: "T02", name: "茶湯會 豐原府前店", address: "台中市豐原區府前街55號", url: "https://tw.tp-tea.com/menu/index.php?index_m1_id=17&index_m2_id=295", lat: 24.25115, lng: 120.724944, nidinDistance: null, minimum: "", delivery: "電話", source: "seed" },
+    { id: "T03", name: "323零叁貳叁 豐原向陽店", address: "臺中市豐原區北陽里向陽路364號", url: "https://maps.app.goo.gl/GZBmPhxvzATiV5Nf6", lat: 24.2502009, lng: 120.730069, nidinDistance: null, minimum: "", delivery: "電話、LINE", source: "seed" },
+    { id: "T04", name: "50嵐 豐原三民店", address: "台中市豐原區三民路112號", url: "", lat: 24.2536518, lng: 120.7199247, nidinDistance: null, minimum: "", delivery: "線上訂", source: "seed" },
+    { id: "T05", name: "50嵐 豐原南陽店", address: "台中市豐原區南陽路324號", url: "https://ddc.ai/A1z3X9", lat: 24.2459674, lng: 120.7260989, nidinDistance: null, minimum: "", delivery: "線上訂", source: "seed" },
+    { id: "T06", name: "UG 台中豐原店", address: "台中市豐原區中正路189號", url: "", lat: 24.257468, lng: 120.72449, nidinDistance: null, minimum: "", delivery: "電話，2026年沒訂過", source: "seed" },
+    { id: "T07", name: "一沐日 台中豐原店", address: "台中市豐原區和平街7號", url: "", lat: 24.2520523, lng: 120.7198721, nidinDistance: null, minimum: "", delivery: "線上訂", source: "seed" },
+    { id: "T08", name: "八曜和茶 豐原中正門市", address: "台中市豐原區中正路250號", url: "", lat: 24.2519538, lng: 120.7167045, nidinDistance: null, minimum: "", delivery: "電話、外送", source: "seed" },
+    { id: "T09", name: "上宇林 豐原北陽店", address: "台中市豐原區北陽路6號", url: "", lat: 24.252188, lng: 120.729643, nidinDistance: null, minimum: 300, delivery: "LINE", source: "seed" },
+    { id: "T10", name: "大苑子 豐原三民店", address: "台中市豐原區三民路123號", url: "", lat: 24.2533818, lng: 120.7190885, nidinDistance: null, minimum: "", delivery: "電話，2026年沒訂過", source: "seed" },
+    { id: "T11", name: "五桐號 豐原中正店", address: "台中市豐原區中正路274號", url: "", lat: 24.2517035, lng: 120.7161003, nidinDistance: null, minimum: "", delivery: "電話", source: "seed" },
+    { id: "T12", name: "可不可熟成紅茶 豐原南陽店", address: "台中市豐原區南陽路299之7號", url: "", lat: 24.2454004, lng: 120.7266166, nidinDistance: null, minimum: "", delivery: "電話", source: "seed" },
+    { id: "T13", name: "可不可熟成紅茶 豐原廟東店", address: "台中市豐原區復興路15號", url: "", lat: 24.2505885, lng: 120.720414, nidinDistance: null, minimum: "", delivery: "電話，2026年沒訂過", source: "seed" },
+    { id: "T14", name: "白巷子 豐原南陽店", address: "台中市豐原區南陽路383號", url: "", lat: 24.2464966, lng: 120.7249249, nidinDistance: null, minimum: "", delivery: "電話", source: "seed" },
+    { id: "T15", name: "白巷子 豐原豐勢店", address: "台中市豐原區豐勢路一段239號", url: "", lat: 24.2557085, lng: 120.7264838, nidinDistance: null, minimum: "", delivery: "電話，2026年沒訂過", source: "seed" },
+    { id: "T16", name: "老賴茶棧 台中豐原店", address: "台中市豐原區博愛街7號", url: "", lat: 24.251444, lng: 120.720969, nidinDistance: null, minimum: "", delivery: "電話", source: "seed" },
+    { id: "T17", name: "拾汣茶屋 豐原中正店", address: "台中市豐原區中正路21號", url: "", lat: 24.25342, lng: 120.722312, nidinDistance: null, minimum: "", delivery: "電話，2026年沒訂過", source: "seed" },
+    { id: "T18", name: "春陽茶事 台中豐原店", address: "台中市豐原區復興路35號1樓", url: "", lat: 24.25057, lng: 120.7199169, nidinDistance: null, minimum: "", delivery: "電話，2026年沒訂過", source: "seed" },
+    { id: "T19", name: "珍煮丹 台中豐原店", address: "台中市豐原區三民路157號1樓", url: "", lat: 24.2532687, lng: 120.7181713, nidinDistance: null, minimum: "", delivery: "電話，2026年沒訂過", source: "seed" },
+    { id: "T20", name: "紅茶巴士 豐原富陽站", address: "台中市豐原區富陽路57號", url: "", lat: 24.2634699, lng: 120.7454069, nidinDistance: 1.8, minimum: "", delivery: "電話，2026年沒訂過", source: "seed" },
+    { id: "T21", name: "紅茶巴士 豐原總站", address: "台中市豐原區博愛街122號", url: "", lat: 24.2486629, lng: 120.7195662, nidinDistance: 2.6, minimum: "", delivery: "電話", source: "seed" },
+    { id: "T22", name: "紅茶洋行 豐原水源店", address: "台中市豐原區水源路174號", url: "", lat: 24.255758, lng: 120.74093, nidinDistance: 0.8, minimum: "", delivery: "電話，2026年沒訂過", source: "seed" },
+    { id: "T23", name: "茶の魔手 田心店", address: "台中市豐原區田心路二段219號", url: "", lat: 24.239208, lng: 120.7219394, nidinDistance: null, minimum: "", delivery: "電話，2026年沒訂過", source: "seed" },
+    { id: "T24", name: "迷客夏 臺中廟東店", address: "台中市豐原區信義街107號", url: "", lat: 24.2513559, lng: 120.7187769, nidinDistance: null, minimum: "", delivery: "電話", source: "seed" },
+    { id: "T25", name: "國王的茶 豐原南陽店", address: "台中市豐原區南陽路265號", url: "", lat: 24.2443496, lng: 120.7277561, nidinDistance: null, minimum: "", delivery: "電話，2026年沒訂過", source: "seed" },
+    { id: "T26", name: "清心福全冷飲站 豐東店", address: "台中市豐原區豐東路212號", url: "", lat: 24.249487, lng: 120.7312498, nidinDistance: null, minimum: "", delivery: "電話", source: "seed" },
+    { id: "T27", name: "麻古茶坊 豐原中正店", address: "台中市豐原區中正路231號", url: "", lat: 24.2517813, lng: 120.7173536, nidinDistance: 2.4, minimum: "", delivery: "電話，2026年沒訂過", source: "seed" },
+    { id: "T28", name: "麻古茶坊 豐原南陽店", address: "台中市豐原區南陽路267號", url: "", lat: 24.2448429, lng: 120.7275998, nidinDistance: null, minimum: "", delivery: "電話", source: "seed" },
+    { id: "T29", name: "喫茶小舖 豐原安康店", address: "台中市豐原區安康路50號", url: "", lat: 24.2437402, lng: 120.7245593, nidinDistance: 2.2, minimum: "", delivery: "電話，2026年沒訂過", source: "seed" },
+    { id: "T30", name: "無飲 豐原店", address: "台中市豐原區博愛街61號", url: "", lat: 24.2502911, lng: 120.7208464, nidinDistance: null, minimum: "", delivery: "電話、LINE", source: "seed" },
+    { id: "T31", name: "貓頭鷹茶森林 豐原店", address: "台中市豐原區向陽路275-1號", url: "", lat: 24.2512655, lng: 120.7283737, nidinDistance: null, minimum: "", delivery: "電話", source: "seed" },
+    { id: "T32", name: "龜記茗品 豐原廟東店", address: "台中市豐原區和平街9號1樓", url: "", lat: 24.2520965, lng: 120.7198708, nidinDistance: null, minimum: "", delivery: "線上訂", source: "seed" }
   ];
+  const STORE_IDS = new Set(STORE_DATA.map((store) => store.id));
   const STORAGE_KEYS = {
     customStores: "fengyuan-tea-custom-stores-v1",
     storeOverrides: "fengyuan-tea-store-overrides-v1",
@@ -133,21 +168,34 @@
     map.setView(point, map.getZoom());
   }
 
+  function mergeStoreData(defaultStore, savedStore) {
+    return {
+      ...defaultStore,
+      ...savedStore,
+      lat: savedStore.lat ?? defaultStore.lat,
+      lng: savedStore.lng ?? defaultStore.lng,
+      source: defaultStore.source
+    };
+  }
+
   function effectiveStores() {
     const overrides = readStorage(STORAGE_KEYS.storeOverrides, {});
     const hiddenIds = new Set(readStorage(STORAGE_KEYS.hiddenStores, []));
     const custom = readStorage(STORAGE_KEYS.customStores, []);
     const combined = [
-      ...NIDIN_STORES.filter((store) => !hiddenIds.has(store.id)).map((store) => ({
+      ...STORE_DATA.filter((store) => !hiddenIds.has(store.id)).map((store) => ({
         ...store,
-        source: "nidin",
         ...(overrides[store.id] || {})
       })),
-      ...custom
+      ...custom.map((store) => {
+        const defaultStore = STORE_DATA.find((entry) => entry.id === store.id);
+        return defaultStore ? mergeStoreData(defaultStore, store) : store;
+      }).filter((store) => !STORE_IDS.has(store.id) || !hiddenIds.has(store.id))
     ];
     const unique = new Map();
     for (const store of combined) {
-      if (!Number.isFinite(Number(store.lat)) || !Number.isFinite(Number(store.lng))) continue;
+      if (store.lat == null || store.lng == null ||
+          !Number.isFinite(Number(store.lat)) || !Number.isFinite(Number(store.lng))) continue;
       const straightLineDistance = distanceKm(center, { lat: Number(store.lat), lng: Number(store.lng) });
       const distance = center.useNidinDistances && store.nidinDistance != null
         ? Number(store.nidinDistance)
@@ -166,7 +214,7 @@
     const centerNote = center.exact
       ? `中心：${CENTER_ADDRESS}`
       : "未取得精確門牌座標，使用北陽路 367 號附近位置（可拖曳橘色標記微調）";
-    showLocation(`${centerNote} · 店家資料更新至2027/01/01`);
+    showLocation(`${centerNote} · 店家資料更新至2026/12/18`);
   }
 
   function renderStores() {
@@ -304,10 +352,13 @@
     const overrides = readStorage(STORAGE_KEYS.storeOverrides, {});
     const hiddenIds = new Set(readStorage(STORAGE_KEYS.hiddenStores, []));
     const listed = new Map();
-    NIDIN_STORES.filter((store) => !hiddenIds.has(store.id)).forEach((store) => {
-      listed.set(store.id, { ...store, source: "nidin", ...(overrides[store.id] || {}) });
+    STORE_DATA.filter((store) => !hiddenIds.has(store.id)).forEach((store) => {
+      listed.set(store.id, { ...store, ...(overrides[store.id] || {}) });
     });
-    customStores.forEach((store) => listed.set(store.id, store));
+    customStores.filter((store) => !STORE_IDS.has(store.id) || !hiddenIds.has(store.id)).forEach((store) => {
+      const defaultStore = listed.get(store.id);
+      listed.set(store.id, defaultStore ? mergeStoreData(defaultStore, store) : store);
+    });
     Object.keys(overrides).forEach((id) => {
       if (!listed.has(id) && !hiddenIds.has(id)) {
         const source = id.startsWith("nidin-") ? "nidin" : id.startsWith("osm-") ? "osm" : "custom";
@@ -319,7 +370,7 @@
     );
     $("admin-store-list").innerHTML = allStores.length
       ? allStores.map((store) => `<div class="admin-store-row">
-          <div><strong>${escapeHtml(store.name)}</strong><span class="${store.locationIssue ? "admin-store-issue" : ""}">${escapeHtml(store.locationIssue || (store.source === "nidin" ? "你訂附近店家資料" : store.source === "osm" ? "OpenStreetMap 店家資料" : "手動新增店家"))}</span></div>
+          <div><strong>${escapeHtml(store.name)}</strong><span class="${store.locationIssue ? "admin-store-issue" : ""}">${escapeHtml(store.locationIssue || (store.source === "nidin" ? "你訂附近店家資料" : store.source === "seed" ? "店家清單資料" : store.source === "osm" ? "OpenStreetMap 店家資料" : "手動新增店家"))}</span></div>
           <button class="button button-quiet edit-store" type="button" data-store-id="${escapeHtml(store.id)}">編輯</button>
         </div>`).join("")
       : '<div class="empty-state">目前沒有可管理的店家。</div>';
@@ -529,7 +580,7 @@
       $("form-message").textContent = "網址請使用 http 或 https 開頭的有效網址。";
       return;
     }
-    const oldStore = stores.find((store) => store.id === id);
+    const oldStore = stores.find((store) => store.id === id) || STORE_DATA.find((store) => store.id === id);
     const submitButton = $("store-form").querySelector('[type="submit"]');
     submitButton.disabled = true;
     let location;
@@ -599,7 +650,7 @@
     }
 
     let success;
-    if (store.source === "osm" || store.source === "nidin") {
+    if (STORE_IDS.has(id) || store.source === "osm") {
       const overrides = readStorage(STORAGE_KEYS.storeOverrides, {});
       overrides[id] = {
         name,
@@ -612,6 +663,8 @@
         locationIssue: store.locationIssue
       };
       success = writeStorage(STORAGE_KEYS.storeOverrides, overrides);
+      const customStores = readStorage(STORAGE_KEYS.customStores, []).filter((entry) => entry.id !== id);
+      writeStorage(STORAGE_KEYS.customStores, customStores);
     } else {
       const customStores = readStorage(STORAGE_KEYS.customStores, []);
       const position = customStores.findIndex((entry) => entry.id === id);
@@ -633,13 +686,15 @@
     const id = $("edit-store-id").value;
     if (!id) return;
     const store = stores.find((entry) => entry.id === id);
-    if (store?.source === "osm" || store?.source === "nidin" || id.startsWith("osm-") || id.startsWith("nidin-")) {
+    if (STORE_IDS.has(id) || store?.source === "osm" || id.startsWith("osm-")) {
       const hidden = new Set(readStorage(STORAGE_KEYS.hiddenStores, []));
       hidden.add(id);
       writeStorage(STORAGE_KEYS.hiddenStores, [...hidden]);
       const overrides = readStorage(STORAGE_KEYS.storeOverrides, {});
       delete overrides[id];
       writeStorage(STORAGE_KEYS.storeOverrides, overrides);
+      const customStores = readStorage(STORAGE_KEYS.customStores, []).filter((entry) => entry.id !== id);
+      writeStorage(STORAGE_KEYS.customStores, customStores);
     } else {
       const customStores = readStorage(STORAGE_KEYS.customStores, []).filter((entry) => entry.id !== id);
       writeStorage(STORAGE_KEYS.customStores, customStores);
@@ -682,10 +737,15 @@
     const overrides = readStorage(STORAGE_KEYS.storeOverrides, {});
     const hiddenIds = new Set(readStorage(STORAGE_KEYS.hiddenStores, []));
     const customStores = readStorage(STORAGE_KEYS.customStores, []);
-    const seededStores = NIDIN_STORES
+    const seededStores = STORE_DATA
       .filter((store) => !hiddenIds.has(store.id))
-      .map((store) => ({ ...store, source: "nidin", ...(overrides[store.id] || {}) }));
-    return [...seededStores, ...customStores];
+      .map((store) => ({ ...store, ...(overrides[store.id] || {}) }));
+    const storesById = new Map(seededStores.map((store) => [store.id, store]));
+    customStores.filter((store) => !STORE_IDS.has(store.id) || !hiddenIds.has(store.id)).forEach((store) => {
+      const defaultStore = storesById.get(store.id);
+      storesById.set(store.id, defaultStore ? mergeStoreData(defaultStore, store) : store);
+    });
+    return [...storesById.values()];
   }
 
   function exportStores() {
@@ -805,7 +865,7 @@
   }
 
   function saveImportedStoreDatabase(records) {
-    const seededIds = new Set(NIDIN_STORES.map((store) => store.id));
+    const seededIds = STORE_IDS;
     const seenIds = new Set();
     const overrides = {};
     const customStores = [];
@@ -949,9 +1009,9 @@
       if (!button) return;
       const storeId = button.dataset.storeId;
       const storeOverrides = readStorage(STORAGE_KEYS.storeOverrides, {});
-      const nidinStore = NIDIN_STORES.find((entry) => entry.id === storeId);
+      const defaultStore = STORE_DATA.find((entry) => entry.id === storeId);
       const store = stores.find((entry) => entry.id === storeId) ||
-        (nidinStore ? { ...nidinStore, ...storeOverrides[storeId] } : null) ||
+        (defaultStore ? { ...defaultStore, ...storeOverrides[storeId] } : null) ||
         readStorage(STORAGE_KEYS.customStores, []).find((entry) => entry.id === button.dataset.storeId) ||
         (storeId.startsWith("nidin-") || storeId.startsWith("osm-")
           ? {
